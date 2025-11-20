@@ -1,0 +1,252 @@
+/* La Bicicletería - PreEntrega2 (JS Flex)
+   hoja dee stilado CSS para el HTML del carrito de compras
+    */
+    
+/* Fuente NUNUITO de google */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;600;800&family=Open+Sans:wght@300;400;600&display=swap');
+
+/* Definimos algunas variables para usarlas mas abajo */
+:root {
+  --ff-titulos: 'Nunito', sans-serif; /*Fuente google*/
+  --ff-texto: 'Open Sans', sans-serif; /*fuente local*/
+}
+
+/* Reset basico*/
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ff-texto);
+  background-color: #f6f7fb;
+  color: #222;
+}
+
+/* TOdos los header */
+.site-header {
+  background: #222;
+  color: #fff;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-family: var(--ff-titulos);
+}
+
+.subtitulo {
+  margin: 0.25rem 0 0;
+  font-size: 1rem;
+  opacity: 1;
+}
+
+/* layout para el main */
+
+.layout {
+  max-width: 1080px;
+  margin: 1.5rem auto 2rem; /*mejor relativas*/
+  padding: 0 1rem 2rem; /*mejor relativas*/
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.panel {
+  background: #fff;
+  border-radius: 8px;
+  padding: 1rem 1.25rem 1.5rem; /*mejor relativas*/
+  box-shadow: 0 2px 6px black;
+}
+
+/* responsive panel del catalogo un poco mas ancho en desktop */
+#panel-catalogo {
+  flex: 3 1 55%;
+}
+#panel-carrito {
+  flex: 2 1 40%;
+}
+
+.panel h2 {
+  margin-top: 0;
+}
+
+/* grid para los productos */
+
+.grid-productos {
+  display: grid;
+  grid-template-columns: 2;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.card-producto {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.card-producto h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.card-producto p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.card-producto .precio {
+  font-weight: 600;
+}
+
+.card-producto .stock {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.card-producto .acciones {
+  margin-top: 0.5rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.card-producto input[type="number"] {
+  width: 170px;
+}
+
+/* tabla carrito */
+.tabla-carrito {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.tabla-carrito th,.tabla-carrito td {
+  border-bottom: 1px solid #e1e1e1;
+  padding: 0.4rem 0.35rem;
+  text-align: left;
+}
+
+.tabla-carrito th:last-child,.tabla-carrito td:last-child {
+  text-align: center;
+}
+
+.tabla-carrito tr:last-child td {
+  border-bottom: none;
+}
+
+/* eesumen de carrito */
+.resumen-carrito {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.resumen-carrito p {
+  margin: 0.25rem 0;
+}
+
+/* form de descuento */
+
+.form-descuento {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.form-descuento label {
+  font-size: 0.85rem;
+}
+
+.form-descuento input[type="number"] {
+  width: 80px;
+}
+
+/* botones de accion */
+
+button {
+  cursor: pointer;
+  border-radius: 4px;
+  border: 1px solid transparent;
+}
+
+.btn-agregar {
+  background: #0d6efd;
+  color: #fff;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8rem;
+}
+
+.btn-agregar:disabled {
+  background: #999;
+  cursor: not-allowed;
+}
+
+.btn-quitar {
+  background: #dc3545;
+  color: #fff;
+  padding: 0.15rem 0.4rem;
+  font-size: 0.8rem;
+}
+
+.btn-principal {
+  background: #198754;
+  color: #fff;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+/* textos */
+
+.texto-muted {
+  color: #777;
+  font-size: 0.85rem;
+}
+
+.ayuda {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+/* mensaje de estado */
+
+.mensaje-estado {
+  min-height: 1.2rem;
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: #333;
+}
+
+/* footer de página */
+
+.site-footer {
+  text-align: center;
+  padding: 0.75rem 0 1rem;
+  font-size: 0.8rem;
+  color: #555;
+}
+
+/* útiles */
+
+.oculto { display: none; }
+
+/* responsive básico para pantallas medianas*/
+
+@media (max-width: 768px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  #panel-catalogo, #panel-carrito {
+    flex: 1 1 100%;
+  }
+}
